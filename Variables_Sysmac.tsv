@@ -1,0 +1,65 @@
+Name	Data Type	Initial Value	Comment
+StartPB	BOOL	FALSE	NO start push button (force in sim)
+StopPB_NC	BOOL	FALSE	NC stop button: TRUE = healthy / not pressed
+EStop_NC	BOOL	FALSE	NC E-stop: TRUE = healthy / not pressed
+ResetPB	BOOL	FALSE	NO reset push button
+S1_Infeed	BOOL	FALSE	Station 1 sensor
+S2_Inspect	BOOL	FALSE	Station 2 sensor
+S3_Outfeed	BOOL	FALSE	Station 3 sensor
+Vision_Pass	BOOL	FALSE	Camera verdict: TRUE = pass
+Vision_Ready	BOOL	FALSE	Camera ready / heartbeat
+VFD_Fault_NC	BOOL	FALSE	NC drive-healthy relay: TRUE = healthy
+VFD_Run	BOOL	FALSE	Run command to drive
+Reject_Solenoid	BOOL	FALSE	Reject diverter
+Light_Green	BOOL	FALSE	Tower light running
+Light_Amber	BOOL	FALSE	Tower light idle / starved
+Light_Red	BOOL	FALSE	Tower light fault
+Vision_Trigger	BOOL	FALSE	Camera trigger pulse
+VFD_SpeedRef	INT	0	Speed reference 0..10000
+VFD_SpeedFB	INT	0	Speed feedback 0..10000
+HMI_SpeedSetpoint	INT	60	Operator speed demand %
+HMI_State	INT	0	State for HMI
+HMI_TotalCount	INT	0	Total parts
+HMI_PassCount	INT	0	Passed parts
+HMI_RejectCount	INT	0	Rejected parts
+HMI_FaultCode	INT	0	Active fault code
+HMI_CycleTime_ms	INT	0	Last infeed-to-outfeed time
+State	INT	0	0 INIT 1 IDLE 2 STARTING 3 RUNNING 4 STOPPING 5 FAULT
+FaultCode	INT	0	10 Estop 11 VFD 12 Vision 20-22 Jam 30 Speed
+StartEdge	R_TRIG
+ResetEdge	R_TRIG
+S1_RiseEdge	R_TRIG
+S2_Edge	R_TRIG
+S3_Edge	R_TRIG
+TriggerFall	F_TRIG		FIX 2: falling edge of vision trigger
+JamTimer_S1	TON
+JamTimer_S2	TON
+JamTimer_S3	TON
+StarveTimer	TON
+RampTimer	TON
+StopRampTimer	TON
+CycleTimer	TON
+TriggerPulse	TP
+RejectPulse	TP
+TotalCounter	CTU
+PassCounter	CTU
+RejectCounter	CTU
+SafetyOK	BOOL	FALSE
+RunRequest	BOOL	FALSE
+SpeedDemand	INT	0
+PartInTransit	BOOL	FALSE
+RejectThisPart	BOOL	FALSE
+CountReset	BOOL	FALSE
+TransitMs	LINT	0	FIX 3: transit time before clamp
+SIM_VFD_Loopback	BOOL	TRUE	Sim only: feedback follows reference. Set FALSE on real hardware
+JAM_TIME_S1	TIME	T#8s
+JAM_TIME_S2	TIME	T#6s
+JAM_TIME_S3	TIME	T#5s
+STARVE_TIME	TIME	T#30s
+RAMP_TIME	TIME	T#3s
+STOP_RAMP_TIME	TIME	T#2s
+TRIGGER_WIDTH	TIME	T#100ms
+REJECT_WIDTH	TIME	T#500ms
+MIN_SPEED_PCT	INT	20
+MAX_SPEED_PCT	INT	100
+SPEED_TOLERANCE	INT	1500
