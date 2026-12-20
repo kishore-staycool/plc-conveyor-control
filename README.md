@@ -1,6 +1,6 @@
 # PLC-Based 3-Station Conveyor Control System
 
-Industrial conveyor control written in IEC 61131-3 Structured Text for the
+Industrial conveyor control written in IEC 61131-3 Structured Text And LD for the
 OpenPLC runtime. Three stations, VFD speed control, vision-based reject,
 per-station jam detection, a latched fault state machine, and a Modbus TCP
 interface for HMI/SCADA.
